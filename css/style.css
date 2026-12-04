@@ -3,29 +3,23 @@
    Paper, ink, and a little shadow.
    --------------------------------------------------------------- */
 
-/* NK57 Monospace by Ray Larabie, released CC0 (public domain).
-   Only the Latin characters are kept, to keep the files small. */
+/* The site is set in Helvetica Neue, which Macs and iPhones already have.
+   Everyone else gets TeX Gyre Heros, a free Helvetica lookalike
+   (GUST Font License, see fonts/GUST-FONT-LICENSE.txt), trimmed to Latin
+   characters. Browsers only download it when Helvetica Neue is missing. */
 @font-face {
-  font-family: "NK57 Monospace";
-  src: url("/fonts/nk57-monospace-regular.woff2") format("woff2");
+  font-family: "Heros Web";
+  src: url("/fonts/heros-web-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "NK57 Monospace";
-  src: url("/fonts/nk57-monospace-italic.woff2") format("woff2");
+  font-family: "Heros Web";
+  src: url("/fonts/heros-web-italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "NK57 Monospace";
-  src: url("/fonts/nk57-monospace-semibold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
   font-display: swap;
 }
 
@@ -38,28 +32,30 @@
   --highlight: #f7a24b;
   --highlight-soft: #fde2c4;
   --shadow: 0 1px 2px rgba(90, 45, 10, 0.16), 0 4px 10px rgba(90, 45, 10, 0.16);
-  --font: "NK57 Monospace", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --sidebar: 16rem;
+  --font: "Helvetica Neue", "Heros Web", Helvetica, Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
 
-/* Every size on the page is measured from this one number. */
+/* Every size on the page is measured from this one number.
+   It grows a little on wide screens so big monitors don't feel empty. */
 html {
-  font-size: 18px;
+  font-size: clamp(18px, 1.45vw, 21px);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  margin: 0;
+  margin: 0 auto;
+  max-width: 64rem;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font);
   font-size: 1rem;
-  line-height: 1.7;
+  line-height: 1.6;
   display: grid;
-  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  /* The left column is exactly as wide as the name needs. */
+  grid-template-columns: max-content minmax(0, 1fr);
 }
 
 /* Faint paper grain over everything. */
@@ -81,8 +77,8 @@ a {
   text-decoration-color: var(--rule);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
-  padding: 0.2em 0.5em;
-  margin: 0 -0.5em;
+  padding: 0.2em 0.45em;
+  margin: 0 -0.45em;
   border-radius: 3px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -109,14 +105,15 @@ a:active {
   top: 0;
   align-self: start;
   height: 100vh;
-  padding: 3rem 1.5rem 2rem 2.5rem;
+  padding: 3rem 3rem 2rem 2.5rem;
 }
 
 .name {
   margin: 0 0 3rem;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.3;
+  white-space: nowrap; /* always one line */
   color: var(--accent);
 }
 
@@ -153,8 +150,7 @@ a:active {
 /* ---------- Main column ---------- */
 
 main {
-  max-width: 44rem;
-  padding: 3rem 2.5rem 4rem 1rem;
+  padding: 3rem 2.5rem 4rem 0;
 }
 
 section {
@@ -164,11 +160,18 @@ section {
 
 h2 {
   margin: 0 0 1.25rem;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-soft);
+}
+
+/* Keep lines of text a comfortable reading length. */
+p,
+.works,
+.contact {
+  max-width: 36rem;
 }
 
 p { margin: 0 0 1rem; }
@@ -183,7 +186,6 @@ i { font-style: italic; }
   padding: 0.5rem;
   background: #fff;
   box-shadow: 0 1px 2px rgba(40, 30, 20, 0.08), 0 8px 24px rgba(40, 30, 20, 0.1);
-  max-width: 38rem;
 }
 
 .print img {
@@ -219,7 +221,7 @@ i { font-style: italic; }
 
 .contact dt {
   font-size: 0.75rem;
-  line-height: 1.7rem;
+  line-height: 1.6rem;
   color: var(--ink-soft);
 }
 
@@ -247,7 +249,11 @@ footer {
     border-bottom: 1px solid var(--rule);
   }
 
-  .name { margin-bottom: 0.5rem; }
+  /* Shrinks with the screen so it still fits on one line. */
+  .name {
+    margin-bottom: 0.5rem;
+    font-size: min(1.2rem, 5.6vw);
+  }
 
   .sidebar ul {
     display: flex;
