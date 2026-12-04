@@ -21,10 +21,8 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <!-- DM Mono stands in until the NK57 Monospace font files are added (see css/style.css) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap">
+  <!-- Start fetching the main font right away so the text doesn't swap fonts on load -->
+  <link rel="preload" href="/fonts/nk57-monospace-regular.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="/css/style.css">
 </head>
