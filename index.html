@@ -29,7 +29,6 @@
     <nav aria-label="Sections">
       <ul>
         <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
         <li><a href="#writing">Writing</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -42,11 +41,7 @@
         <img src="/images/portrait.jpg" width="1600" height="1271"
              alt="Kenneth Máximo Schultz smiling at a microphone in a bookstore, shelves of books behind him">
       </figure>
-    </section>
-
-    <section id="about">
-      <h2>About</h2>
-      <p>
+      <p class="bio">
         Kenneth Máximo Schultz is a writer from Altadena, California, based in
         Brooklyn, New York. His work has appeared in <i>The Columbia Review</i>,
         <i>Apricity Magazine</i>, and <i>The Eye</i>. He holds a BA in English
@@ -114,17 +109,22 @@
   <script>
     // Mark the nav link for whichever section is on screen.
     const links = document.querySelectorAll('.sidebar nav a');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        links.forEach((link) => {
-          const here = link.getAttribute('href') === '#' + entry.target.id;
-          if (here) link.setAttribute('aria-current', 'true');
-          else link.removeAttribute('aria-current');
-        });
+    const sections = [...document.querySelectorAll('main section')];
+    function markCurrent() {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let current = sections[0];
+      for (const s of sections) {
+        if (s.getBoundingClientRect().top <= window.innerHeight * 0.4) current = s;
+      }
+      if (atBottom) current = sections[sections.length - 1];
+      links.forEach((link) => {
+        if (link.getAttribute('href') === '#' + current.id) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
       });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    document.querySelectorAll('main section').forEach((s) => observer.observe(s));
+    }
+    window.addEventListener('scroll', markCurrent, { passive: true });
+    window.addEventListener('resize', markCurrent);
+    markCurrent();
   </script>
 </body>
 </html>
