@@ -1,0 +1,256 @@
+/* ---------------------------------------------------------------
+   Kenneth Máximo Schultz
+   Paper, ink, and a little shadow.
+   --------------------------------------------------------------- */
+
+/* NK57 Monospace is the chosen typeface. Until its web font files
+   are added, this uses it only if it is installed on the visitor's
+   computer. To serve it to everyone, put the licensed files in
+   /fonts and uncomment the url() line below. */
+@font-face {
+  font-family: "NK57 Monospace";
+  src: local("NK57 Monospace"),
+       local("NK57 Monospace Rg");
+       /* url("/fonts/nk57-monospace.woff2") format("woff2"); */
+  font-display: swap;
+}
+
+:root {
+  --paper: #f4efe6;
+  --paper-light: #fbf8f2;
+  --ink: #2b2722;
+  --ink-soft: #6f665c;
+  --rule: #d9d0c2;
+  --accent: #a3412c;
+  --shadow: 0 1px 2px rgba(60, 40, 20, 0.12), 0 3px 8px rgba(60, 40, 20, 0.14);
+  --font: "NK57 Monospace", "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --sidebar: 15rem;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.7;
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+}
+
+/* Faint paper grain over everything. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Links: a slip of paper lifts when you touch it ---------- */
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  padding: 0.05em 0.3em;
+  margin: 0 -0.3em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease,
+              text-decoration-color 0.2s ease;
+}
+
+a:hover,
+a:focus-visible {
+  background-color: var(--paper-light);
+  box-shadow: var(--shadow);
+  text-decoration-color: transparent;
+  outline: none;
+}
+
+a:active {
+  box-shadow: 0 1px 2px rgba(60, 40, 20, 0.15);
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  padding: 3rem 1.5rem 2rem 2.5rem;
+}
+
+.name {
+  margin: 0 0 3.5rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+
+.name a { text-decoration: none; }
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar li + li { margin-top: 0.35rem; }
+
+.sidebar nav a {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a:focus-visible,
+.sidebar nav a[aria-current] {
+  color: var(--ink);
+}
+
+.sidebar nav a[aria-current] {
+  background-color: var(--paper-light);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Main column ---------- */
+
+main {
+  max-width: 44rem;
+  padding: 3rem 2.5rem 4rem 1rem;
+}
+
+section {
+  scroll-margin-top: 3rem;
+  margin-bottom: 6rem;
+}
+
+h2 {
+  margin: 0 0 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+p { margin: 0 0 1rem; }
+
+i { font-style: italic; }
+
+/* Home: the photo sits like a print on the desk. */
+.home { margin-bottom: 7rem; }
+
+.print {
+  margin: 0;
+  padding: 0.6rem 0.6rem 2.4rem;
+  background: #fffdf9;
+  box-shadow: 0 1px 2px rgba(60, 40, 20, 0.1), 0 10px 28px rgba(60, 40, 20, 0.16);
+  transform: rotate(-0.6deg);
+  max-width: 36rem;
+}
+
+.print img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Writing */
+.works {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.works li {
+  margin-bottom: 1.2rem;
+}
+
+.works .source {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+/* Contact */
+.contact {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.5rem;
+  margin: 0;
+}
+
+.contact dt {
+  font-size: 0.75rem;
+  line-height: 1.7rem;
+  color: var(--ink-soft);
+}
+
+.contact dd { margin: 0; }
+
+footer {
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Phones and narrow windows ---------- */
+
+@media (max-width: 760px) {
+  body {
+    display: block;
+    font-size: 14px;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    height: auto;
+    padding: 1.1rem 1.25rem 0.8rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .name { margin-bottom: 0.5rem; }
+
+  .sidebar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.2rem;
+  }
+
+  .sidebar li + li { margin-top: 0; }
+
+  main { padding: 2rem 1.25rem 3rem; }
+
+  section {
+    scroll-margin-top: 6.5rem;
+    margin-bottom: 4.5rem;
+  }
+
+  .print { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  a { transition: none; }
+}
