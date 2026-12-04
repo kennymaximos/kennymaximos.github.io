@@ -37,6 +37,9 @@
   /* The one spacing unit: page edges, the gaps between columns,
      and the gap under the name all use it, so they always match. */
   --gap: 2rem;
+
+  /* Width of the photo, and of the text lined up under it. */
+  --column: 31rem;
 }
 
 * { box-sizing: border-box; }
@@ -44,7 +47,7 @@
 /* Every size on the page is measured from this one number.
    It grows a little on wide screens so big monitors don't feel empty. */
 html {
-  font-size: clamp(18px, 1.4vw, 20px);
+  font-size: clamp(18px, 1.6vw, 22px);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -192,12 +195,17 @@ p { margin: 0 0 1rem; }
 
 i { font-style: italic; }
 
-/* Home: small photo with the bio beside it, tops lined up. */
+/* Everything in the main column shares one width, so the photo,
+   the bio and the lists all end on the same right edge. */
+.home,
+.works {
+  max-width: var(--column);
+}
+
+/* Home: the photo, with the bio set close underneath like a caption. */
 .home {
   display: grid;
-  grid-template-columns: 14rem minmax(0, 38rem);
-  gap: var(--gap);
-  align-items: start;
+  gap: calc(var(--gap) * 0.5);
 }
 
 .print {
@@ -220,7 +228,6 @@ i { font-style: italic; }
   list-style: none;
   margin: 0;
   padding: 0;
-  max-width: 36rem;
 }
 
 .works li + li { margin-top: 1.1rem; }
@@ -254,13 +261,6 @@ footer {
 }
 
 footer p { margin: 0; }
-
-/* ---------- Smaller laptops: photo above the bio ---------- */
-
-@media (max-width: 1000px) {
-  .home { grid-template-columns: minmax(0, 38rem); }
-  .print { width: 14rem; }
-}
 
 /* ---------- Phones and narrow windows ---------- */
 
@@ -299,8 +299,6 @@ footer p { margin: 0; }
   main { padding: var(--gap); }
 
   section { scroll-margin-top: 5.5rem; }
-
-  .print { width: 12rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
